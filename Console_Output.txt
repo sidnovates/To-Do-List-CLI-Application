@@ -1,0 +1,569 @@
+Started by user Siddharth Anil
+Obtained Jenkinsfile from git https://github.com/sidnovates/To-Do-List-CLI-Application.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in C:\ProgramData\Jenkins\.jenkins\workspace\imt2023503-todo-app
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+using credential dockerhub-credentials
+ > git.exe rev-parse --resolve-git-dir C:\ProgramData\Jenkins\.jenkins\workspace\imt2023503-todo-app\.git # timeout=10
+Fetching changes from the remote Git repository
+ > git.exe config remote.origin.url https://github.com/sidnovates/To-Do-List-CLI-Application.git # timeout=10
+Fetching upstream changes from https://github.com/sidnovates/To-Do-List-CLI-Application.git
+ > git.exe --version # timeout=10
+ > git --version # 'git version 2.45.2.windows.1'
+using GIT_ASKPASS to set credentials Docker Hub password for siddharth anil
+ > git.exe fetch --tags --force --progress -- https://github.com/sidnovates/To-Do-List-CLI-Application.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git.exe rev-parse "refs/remotes/origin/main^{commit}" # timeout=10
+Checking out Revision 9418dcd9077ca00c7dee7b5fd21d56bad5d68b21 (refs/remotes/origin/main)
+ > git.exe config core.sparsecheckout # timeout=10
+ > git.exe checkout -f 9418dcd9077ca00c7dee7b5fd21d56bad5d68b21 # timeout=10
+Commit message: "Added to do app and jenkins file"
+First time build. Skipping changelog.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withCredentials
+Masking supported pattern matches of %DOCKERHUB_CREDENTIALS% or %DOCKERHUB_CREDENTIALS_PSW%
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Build & Install Dependencies)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] echo
+Installing dependencies...
+[Pipeline] isUnix
+[Pipeline] bat
+
+C:\ProgramData\Jenkins\.jenkins\workspace\imt2023503-todo-app>pip install -r todo-app/requirements.txt 
+WARNING: Ignoring invalid distribution ~ (C:\Python312\Lib\site-packages)
+WARNING: Ignoring invalid distribution ~-p (C:\Python312\Lib\site-packages)
+WARNING: Ignoring invalid distribution ~=p (C:\Python312\Lib\site-packages)
+WARNING: Ignoring invalid distribution ~ip (C:\Python312\Lib\site-packages)
+WARNING: Ignoring invalid distribution ~~p (C:\Python312\Lib\site-packages)
+WARNING: Ignoring invalid distribution ~ (C:\Python312\Lib\site-packages)
+WARNING: Ignoring invalid distribution ~-p (C:\Python312\Lib\site-packages)
+WARNING: Ignoring invalid distribution ~=p (C:\Python312\Lib\site-packages)
+WARNING: Ignoring invalid distribution ~ip (C:\Python312\Lib\site-packages)
+WARNING: Ignoring invalid distribution ~~p (C:\Python312\Lib\site-packages)
+Requirement already satisfied: pytest>=7.4.0 in c:\python312\lib\site-packages (from -r todo-app/requirements.txt (line 11)) (9.0.1)
+Requirement already satisfied: colorama>=0.4 in c:\python312\lib\site-packages (from pytest>=7.4.0->-r todo-app/requirements.txt (line 11)) (0.4.6)
+Requirement already satisfied: iniconfig>=1.0.1 in c:\python312\lib\site-packages (from pytest>=7.4.0->-r todo-app/requirements.txt (line 11)) (2.3.0)
+Requirement already satisfied: packaging>=22 in c:\python312\lib\site-packages (from pytest>=7.4.0->-r todo-app/requirements.txt (line 11)) (24.2)
+Requirement already satisfied: pluggy<2,>=1.5 in c:\python312\lib\site-packages (from pytest>=7.4.0->-r todo-app/requirements.txt (line 11)) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in c:\python312\lib\site-packages (from pytest>=7.4.0->-r todo-app/requirements.txt (line 11)) (2.19.2)
+WARNING: Ignoring invalid distribution ~ (C:\Python312\Lib\site-packages)
+WARNING: Ignoring invalid distribution ~-p (C:\Python312\Lib\site-packages)
+WARNING: Ignoring invalid distribution ~=p (C:\Python312\Lib\site-packages)
+WARNING: Ignoring invalid distribution ~ip (C:\Python312\Lib\site-packages)
+WARNING: Ignoring invalid distribution ~~p (C:\Python312\Lib\site-packages)
+WARNING: Ignoring invalid distribution ~ (C:\Python312\Lib\site-packages)
+WARNING: Ignoring invalid distribution ~-p (C:\Python312\Lib\site-packages)
+WARNING: Ignoring invalid distribution ~=p (C:\Python312\Lib\site-packages)
+WARNING: Ignoring invalid distribution ~ip (C:\Python312\Lib\site-packages)
+WARNING: Ignoring invalid distribution ~~p (C:\Python312\Lib\site-packages)
+
+[notice] A new release of pip is available: 24.0 -> 25.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Test)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] echo
+Running tests...
+[Pipeline] isUnix
+[Pipeline] bat
+
+C:\ProgramData\Jenkins\.jenkins\workspace\imt2023503-todo-app>set PYTHONPATH=C:\ProgramData\Jenkins\.jenkins\workspace\imt2023503-todo-app\todo-app   && python -m pytest todo-app/tests 
+============================= test session starts =============================
+platform win32 -- Python 3.12.4, pytest-9.0.1, pluggy-1.6.0
+rootdir: C:\ProgramData\Jenkins\.jenkins\workspace\imt2023503-todo-app
+plugins: anyio-3.7.1
+collected 14 items
+
+todo-app\tests\test_todo.py ..............                               [100%]
+
+============================= 14 passed in 0.05s ==============================
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build Docker Image)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] echo
+Building Docker image...
+[Pipeline] isUnix
+[Pipeline] bat
+
+C:\ProgramData\Jenkins\.jenkins\workspace\imt2023503-todo-app>docker build -t tingdulalbhai/todoapp_imt2023503:build-2 ./todo-app 
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 519B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.9-slim
+#2 DONE 2.4s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/5] FROM docker.io/library/python:3.9-slim@sha256:2d97f6910b16bd338d3060f261f53f144965f755599aab1acda1e13cf1731b1b
+#4 resolve docker.io/library/python:3.9-slim@sha256:2d97f6910b16bd338d3060f261f53f144965f755599aab1acda1e13cf1731b1b 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 21.39kB done
+#5 DONE 0.0s
+
+#6 [2/5] WORKDIR /app
+#6 CACHED
+
+#7 [3/5] COPY todo.py /app/
+#7 CACHED
+
+#8 [4/5] COPY tests/ /app/tests/
+#8 DONE 0.0s
+
+#9 [5/5] RUN useradd -m -u 1000 todouser &&     chown -R todouser:todouser /app
+#9 DONE 0.5s
+
+#10 exporting to image
+#10 exporting layers
+#10 exporting layers 0.2s done
+#10 exporting manifest sha256:f853eadf5baa82f1cff5a653300212f6704a972707a9e09a8853b84aaebbae26 0.0s done
+#10 exporting config sha256:3a3268a68286c05bdf68cf3cb2e987b937e21fa7a85bc3f6360f226235d09fe1 0.0s done
+#10 exporting attestation manifest sha256:ef0371734f84ac71d041830a6adbc2f055f129daa571f4c615b6a7361f9e6382 0.0s done
+#10 exporting manifest list sha256:20547f8a724811fce17a0d636ff205cd62e584b450a9d2fdc20239cf62124bdc
+#10 exporting manifest list sha256:20547f8a724811fce17a0d636ff205cd62e584b450a9d2fdc20239cf62124bdc 0.0s done
+#10 naming to docker.io/tingdulalbhai/todoapp_imt2023503:build-2 done
+#10 unpacking to docker.io/tingdulalbhai/todoapp_imt2023503:build-2 0.1s done
+#10 DONE 0.4s
+[Pipeline] bat
+
+C:\ProgramData\Jenkins\.jenkins\workspace\imt2023503-todo-app>docker tag tingdulalbhai/todoapp_imt2023503:build-2 tingdulalbhai/todoapp_imt2023503:latest 
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Push to Docker Hub)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] echo
+Pushing to Docker Hub...
+[Pipeline] isUnix
+[Pipeline] bat
+
+C:\ProgramData\Jenkins\.jenkins\workspace\imt2023503-todo-app>echo ****   | docker login -u tingdulalbhai --password-stdin 
+Login Succeeded
+[Pipeline] bat
+
+C:\ProgramData\Jenkins\.jenkins\workspace\imt2023503-todo-app>docker push tingdulalbhai/todoapp_imt2023503:build-2 
+The push refers to repository [docker.io/tingdulalbhai/todoapp_imt2023503]
+694b55236935: Waiting
+fc7443084902: Waiting
+a33cba23c668: Waiting
+a07f51d94af1: Waiting
+33a6e6d5e476: Waiting
+037058354435: Waiting
+b3ec39b36ae8: Waiting
+ea56f685404a: Waiting
+38513bd72563: Waiting
+694b55236935: Waiting
+fc7443084902: Waiting
+a33cba23c668: Waiting
+a07f51d94af1: Waiting
+33a6e6d5e476: Waiting
+037058354435: Waiting
+b3ec39b36ae8: Waiting
+ea56f685404a: Waiting
+38513bd72563: Waiting
+694b55236935: Waiting
+fc7443084902: Waiting
+a33cba23c668: Waiting
+a07f51d94af1: Waiting
+33a6e6d5e476: Waiting
+037058354435: Waiting
+b3ec39b36ae8: Waiting
+ea56f685404a: Waiting
+38513bd72563: Waiting
+037058354435: Waiting
+b3ec39b36ae8: Waiting
+ea56f685404a: Waiting
+38513bd72563: Waiting
+694b55236935: Waiting
+fc7443084902: Waiting
+a33cba23c668: Waiting
+a07f51d94af1: Waiting
+33a6e6d5e476: Waiting
+694b55236935: Waiting
+fc7443084902: Waiting
+a33cba23c668: Waiting
+a07f51d94af1: Waiting
+33a6e6d5e476: Waiting
+037058354435: Waiting
+b3ec39b36ae8: Waiting
+ea56f685404a: Waiting
+38513bd72563: Waiting
+b3ec39b36ae8: Waiting
+ea56f685404a: Waiting
+38513bd72563: Waiting
+694b55236935: Waiting
+fc7443084902: Waiting
+a33cba23c668: Waiting
+a07f51d94af1: Waiting
+33a6e6d5e476: Waiting
+037058354435: Waiting
+a07f51d94af1: Waiting
+33a6e6d5e476: Waiting
+037058354435: Waiting
+b3ec39b36ae8: Waiting
+ea56f685404a: Waiting
+38513bd72563: Waiting
+694b55236935: Waiting
+fc7443084902: Waiting
+a33cba23c668: Waiting
+ea56f685404a: Waiting
+38513bd72563: Waiting
+694b55236935: Waiting
+fc7443084902: Waiting
+a33cba23c668: Waiting
+a07f51d94af1: Waiting
+33a6e6d5e476: Waiting
+037058354435: Waiting
+b3ec39b36ae8: Waiting
+a07f51d94af1: Waiting
+33a6e6d5e476: Waiting
+037058354435: Waiting
+b3ec39b36ae8: Waiting
+ea56f685404a: Waiting
+38513bd72563: Waiting
+694b55236935: Waiting
+fc7443084902: Waiting
+a33cba23c668: Waiting
+ea56f685404a: Waiting
+38513bd72563: Waiting
+694b55236935: Waiting
+fc7443084902: Waiting
+a33cba23c668: Waiting
+a07f51d94af1: Waiting
+33a6e6d5e476: Waiting
+037058354435: Waiting
+b3ec39b36ae8: Waiting
+38513bd72563: Waiting
+694b55236935: Waiting
+fc7443084902: Waiting
+a33cba23c668: Waiting
+a07f51d94af1: Waiting
+33a6e6d5e476: Waiting
+037058354435: Waiting
+b3ec39b36ae8: Waiting
+ea56f685404a: Waiting
+a33cba23c668: Waiting
+a07f51d94af1: Waiting
+33a6e6d5e476: Waiting
+037058354435: Waiting
+b3ec39b36ae8: Waiting
+ea56f685404a: Waiting
+38513bd72563: Waiting
+694b55236935: Waiting
+fc7443084902: Waiting
+037058354435: Waiting
+b3ec39b36ae8: Waiting
+ea56f685404a: Waiting
+38513bd72563: Waiting
+694b55236935: Waiting
+fc7443084902: Waiting
+a33cba23c668: Waiting
+a07f51d94af1: Waiting
+33a6e6d5e476: Waiting
+38513bd72563: Waiting
+694b55236935: Waiting
+fc7443084902: Waiting
+a33cba23c668: Waiting
+a07f51d94af1: Waiting
+33a6e6d5e476: Waiting
+037058354435: Waiting
+b3ec39b36ae8: Waiting
+ea56f685404a: Waiting
+33a6e6d5e476: Waiting
+037058354435: Waiting
+b3ec39b36ae8: Waiting
+ea56f685404a: Waiting
+38513bd72563: Waiting
+694b55236935: Waiting
+fc7443084902: Waiting
+a33cba23c668: Waiting
+a07f51d94af1: Waiting
+fc7443084902: Waiting
+a33cba23c668: Waiting
+a07f51d94af1: Waiting
+33a6e6d5e476: Waiting
+037058354435: Waiting
+b3ec39b36ae8: Waiting
+ea56f685404a: Waiting
+38513bd72563: Waiting
+694b55236935: Waiting
+694b55236935: Waiting
+fc7443084902: Waiting
+a33cba23c668: Waiting
+a07f51d94af1: Waiting
+33a6e6d5e476: Waiting
+037058354435: Waiting
+b3ec39b36ae8: Waiting
+ea56f685404a: Waiting
+38513bd72563: Waiting
+694b55236935: Waiting
+fc7443084902: Waiting
+a33cba23c668: Waiting
+a07f51d94af1: Waiting
+33a6e6d5e476: Waiting
+037058354435: Waiting
+b3ec39b36ae8: Waiting
+ea56f685404a: Waiting
+38513bd72563: Waiting
+38513bd72563: Waiting
+694b55236935: Waiting
+fc7443084902: Waiting
+a33cba23c668: Waiting
+a07f51d94af1: Waiting
+33a6e6d5e476: Waiting
+037058354435: Waiting
+b3ec39b36ae8: Waiting
+ea56f685404a: Waiting
+fc7443084902: Waiting
+a33cba23c668: Waiting
+a07f51d94af1: Waiting
+33a6e6d5e476: Waiting
+037058354435: Waiting
+b3ec39b36ae8: Waiting
+ea56f685404a: Waiting
+38513bd72563: Waiting
+694b55236935: Waiting
+037058354435: Waiting
+b3ec39b36ae8: Waiting
+ea56f685404a: Waiting
+38513bd72563: Waiting
+694b55236935: Waiting
+fc7443084902: Waiting
+a33cba23c668: Waiting
+a07f51d94af1: Waiting
+694b55236935: Waiting
+fc7443084902: Waiting
+a33cba23c668: Waiting
+a07f51d94af1: Waiting
+037058354435: Waiting
+b3ec39b36ae8: Waiting
+ea56f685404a: Waiting
+38513bd72563: Waiting
+b3ec39b36ae8: Mounted from greatwarrior44/imt2023055-todo-app
+ea56f685404a: Waiting
+38513bd72563: Waiting
+694b55236935: Waiting
+fc7443084902: Waiting
+a33cba23c668: Mounted from greatwarrior44/imt2023055-todo-app
+a07f51d94af1: Mounted from greatwarrior44/imt2023055-todo-app
+ea56f685404a: Waiting
+38513bd72563: Mounted from greatwarrior44/imt2023055-todo-app
+694b55236935: Waiting
+fc7443084902: Waiting
+ea56f685404a: Waiting
+694b55236935: Waiting
+fc7443084902: Waiting
+694b55236935: Waiting
+fc7443084902: Waiting
+ea56f685404a: Waiting
+ea56f685404a: Waiting
+694b55236935: Waiting
+fc7443084902: Mounted from greatwarrior44/imt2023055-todo-app
+ea56f685404a: Waiting
+694b55236935: Waiting
+33a6e6d5e476: Pushed
+ea56f685404a: Waiting
+037058354435: Pushed
+ea56f685404a: Waiting
+ea56f685404a: Mounted from greatwarrior44/imt2023055-todo-app
+694b55236935: Pushed
+build-2: digest: sha256:20547f8a724811fce17a0d636ff205cd62e584b450a9d2fdc20239cf62124bdc size: 856
+[Pipeline] bat
+
+C:\ProgramData\Jenkins\.jenkins\workspace\imt2023503-todo-app>docker push tingdulalbhai/todoapp_imt2023503:latest 
+The push refers to repository [docker.io/tingdulalbhai/todoapp_imt2023503]
+694b55236935: Waiting
+037058354435: Waiting
+ea56f685404a: Waiting
+38513bd72563: Waiting
+b3ec39b36ae8: Waiting
+a33cba23c668: Waiting
+a07f51d94af1: Waiting
+33a6e6d5e476: Waiting
+fc7443084902: Waiting
+694b55236935: Waiting
+037058354435: Waiting
+ea56f685404a: Waiting
+38513bd72563: Waiting
+b3ec39b36ae8: Waiting
+a33cba23c668: Waiting
+a07f51d94af1: Waiting
+33a6e6d5e476: Waiting
+fc7443084902: Waiting
+fc7443084902: Waiting
+694b55236935: Waiting
+037058354435: Waiting
+ea56f685404a: Waiting
+38513bd72563: Waiting
+b3ec39b36ae8: Waiting
+a33cba23c668: Waiting
+a07f51d94af1: Waiting
+33a6e6d5e476: Waiting
+694b55236935: Waiting
+037058354435: Waiting
+ea56f685404a: Waiting
+38513bd72563: Waiting
+b3ec39b36ae8: Waiting
+a33cba23c668: Waiting
+a07f51d94af1: Waiting
+33a6e6d5e476: Waiting
+fc7443084902: Waiting
+33a6e6d5e476: Waiting
+fc7443084902: Waiting
+694b55236935: Waiting
+037058354435: Waiting
+ea56f685404a: Waiting
+38513bd72563: Waiting
+b3ec39b36ae8: Waiting
+a33cba23c668: Waiting
+a07f51d94af1: Waiting
+33a6e6d5e476: Waiting
+fc7443084902: Waiting
+694b55236935: Waiting
+037058354435: Waiting
+ea56f685404a: Waiting
+38513bd72563: Waiting
+b3ec39b36ae8: Waiting
+a33cba23c668: Waiting
+a07f51d94af1: Waiting
+fc7443084902: Waiting
+694b55236935: Waiting
+037058354435: Waiting
+ea56f685404a: Waiting
+38513bd72563: Waiting
+b3ec39b36ae8: Waiting
+a33cba23c668: Waiting
+a07f51d94af1: Waiting
+33a6e6d5e476: Waiting
+33a6e6d5e476: Waiting
+fc7443084902: Waiting
+694b55236935: Waiting
+037058354435: Waiting
+ea56f685404a: Waiting
+38513bd72563: Waiting
+b3ec39b36ae8: Waiting
+a33cba23c668: Waiting
+a07f51d94af1: Waiting
+a33cba23c668: Waiting
+a07f51d94af1: Waiting
+33a6e6d5e476: Waiting
+fc7443084902: Waiting
+694b55236935: Waiting
+037058354435: Waiting
+ea56f685404a: Waiting
+38513bd72563: Waiting
+b3ec39b36ae8: Waiting
+694b55236935: Waiting
+037058354435: Waiting
+ea56f685404a: Waiting
+38513bd72563: Waiting
+b3ec39b36ae8: Waiting
+a33cba23c668: Waiting
+a07f51d94af1: Waiting
+33a6e6d5e476: Waiting
+fc7443084902: Waiting
+694b55236935: Waiting
+037058354435: Waiting
+ea56f685404a: Waiting
+38513bd72563: Waiting
+b3ec39b36ae8: Waiting
+a33cba23c668: Waiting
+a07f51d94af1: Waiting
+33a6e6d5e476: Layer already exists
+fc7443084902: Waiting
+694b55236935: Waiting
+037058354435: Waiting
+ea56f685404a: Waiting
+38513bd72563: Waiting
+b3ec39b36ae8: Waiting
+a33cba23c668: Waiting
+a07f51d94af1: Waiting
+fc7443084902: Waiting
+a07f51d94af1: Layer already exists
+fc7443084902: Waiting
+694b55236935: Waiting
+037058354435: Waiting
+ea56f685404a: Waiting
+38513bd72563: Waiting
+b3ec39b36ae8: Waiting
+a33cba23c668: Waiting
+694b55236935: Waiting
+037058354435: Waiting
+ea56f685404a: Waiting
+38513bd72563: Waiting
+b3ec39b36ae8: Waiting
+a33cba23c668: Waiting
+fc7443084902: Waiting
+694b55236935: Already exists
+037058354435: Waiting
+ea56f685404a: Waiting
+38513bd72563: Waiting
+b3ec39b36ae8: Layer already exists
+a33cba23c668: Waiting
+fc7443084902: Layer already exists
+037058354435: Layer already exists
+ea56f685404a: Layer already exists
+38513bd72563: Layer already exists
+a33cba23c668: Layer already exists
+latest: digest: sha256:20547f8a724811fce17a0d636ff205cd62e584b450a9d2fdc20239cf62124bdc size: 856
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] echo
+Cleaning up...
+[Pipeline] isUnix
+[Pipeline] bat
+
+C:\ProgramData\Jenkins\.jenkins\workspace\imt2023503-todo-app>docker logout 
+Removing login credentials for https://index.docker.io/v1/
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS
